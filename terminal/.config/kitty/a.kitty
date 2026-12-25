@@ -1,0 +1,13 @@
+# --- Primera Pestaña: Desarrollo ---
+title Dev
+cd ~/Programming
+launch zsh
+
+# Crear una ventana dividida (split) dentro de la misma pestaña
+launch zsh -c "npm run dev"
+
+# --- Segunda Pestaña: Servidor o Monitoreo ---
+new_tab Server
+cd ~/Programming/CPP/
+launch htop
+

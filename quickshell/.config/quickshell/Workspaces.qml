@@ -71,12 +71,12 @@ Item {
                     anchors.fill: parent
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: Hyprland.dispatch("workspace " + parent.wsId)
+                    onClicked: Hyprland.dispatch("hl.dsp.focus({ workspace = " + parent.wsId + " })")
                     onWheel: (wheel) => {
                         if (wheel.angleDelta.y > 0)
-                            Hyprland.dispatch("workspace e-1")
+                            Hyprland.dispatch("hl.dsp.focus({ workspace = 'e-1' })")
                         else if (wheel.angleDelta.y < 0)
-                            Hyprland.dispatch("workspace e+1")
+                            Hyprland.dispatch("hl.dsp.focus({ workspace = 'e+1' })")
                     }
                 }
             }

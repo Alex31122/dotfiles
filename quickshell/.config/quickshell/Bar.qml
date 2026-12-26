@@ -24,18 +24,32 @@ Scope {
             implicitHeight: Theme.barHeight
             color: "transparent"
 
+            function closeOtherPopups(exceptWidget) {
+                if (exceptWidget !== mediaWidget) mediaWidget.menuOpen = false
+                if (exceptWidget !== statsWidget) statsWidget.menuOpen = false
+                if (exceptWidget !== bluetoothWidget) bluetoothWidget.menuOpen = false
+                if (exceptWidget !== networkWidget) networkWidget.menuOpen = false
+                if (exceptWidget !== notifButton) notifButton.panelOpen = false
+                if (exceptWidget !== powerWidget) powerWidget.menuOpen = false
+                clockWidget.calendarOpen = false
+            }
+
+            readonly property bool anyPopupOpen: mediaWidget.menuOpen
+                || statsWidget.menuOpen
+                || bluetoothWidget.menuOpen
+                || networkWidget.menuOpen
+                || notifButton.panelOpen
+                || powerWidget.menuOpen
+
             Rectangle {
                 anchors.fill: parent
                 color: Theme.background
 
-                // Clic en espacio vacio de la barra cierra cualquier popup abierto
+                // Clicking empty space on the bar closes any open popup
                 MouseArea {
                     anchors.fill: parent
-                    enabled: networkWidget.menuOpen || notifButton.panelOpen
-                    onClicked: {
-                        networkWidget.menuOpen = false
-                        notifButton.panelOpen = false
-                    }
+                    enabled: barWindow.anyPopupOpen
+                    onClicked: barWindow.closeOtherPopups(null)
                 }
 
                 Rectangle {
@@ -48,24 +62,33 @@ Scope {
                     color: Theme.border
                 }
 
-                // Seccion izquierda: Workspaces + titulo de ventana activa (sin chocar con el reloj)
+                // Left section: Workspaces + Media + Active window title
                 RowLayout {
                     anchors {
                         left: parent.left
                         leftMargin: 12
                         verticalCenter: parent.verticalCenter
                     }
-                    spacing: 12
+                    spacing: 10
 
                     Workspaces {
                         id: workspacesWidget
                         screen: barWindow.screen
                     }
 
+                    Media {
+                        id: mediaWidget
+                        onMenuOpenChanged: {
+                            if (menuOpen)
+                                barWindow.closeOtherPopups(mediaWidget)
+                        }
+                    }
+
                     Text {
+                        readonly property real mediaReserved: mediaWidget.visible ? (mediaWidget.implicitWidth + 10) : 0
                         readonly property real availableWidth: Math.max(
                             0,
-                            (barWindow.width - clockWidget.width) / 2 - workspacesWidget.implicitWidth - 36
+                            (barWindow.width - clockWidget.width) / 2 - workspacesWidget.implicitWidth - mediaReserved - 34
                         )
 
                         text: Hyprland.activeToplevel?.title ?? ""
@@ -73,12 +96,12 @@ Scope {
                         font.family: Theme.fontFamily
                         font.pixelSize: Theme.fontSize - 1
                         elide: Text.ElideRight
-                        Layout.maximumWidth: Math.min(360, availableWidth)
+                        Layout.maximumWidth: Math.min(340, availableWidth)
                         visible: text.length > 0 && availableWidth >= 40
                     }
                 }
 
-                // Seccion central: Reloj
+                // Center section: Clock + Hover Calendar
                 Clock {
                     id: clockWidget
                     anchors.centerIn: parent
@@ -86,7 +109,7 @@ Scope {
                     onFormatToggled: barScope.use24Hour = !barScope.use24Hour
                 }
 
-                // Seccion derecha: Bandeja del sistema, red, audio, bateria y notificaciones
+                // Right section: SysTray, SystemStats, Bluetooth, Network, Brightness, Audio, Battery, Notifications, Power
                 RowLayout {
                     anchors {
                         right: parent.right
@@ -99,13 +122,27 @@ Scope {
                         parentWindow: barWindow
                     }
 
+                    SystemStats {
+                        id: statsWidget
+                        onMenuOpenChanged: {
+                            if (menuOpen)
+                                barWindow.closeOtherPopups(statsWidget)
+                        }
+                    }
+
+                    Bluetooth {
+                        id: bluetoothWidget
+                        onMenuOpenChanged: {
+                            if (menuOpen)
+                                barWindow.closeOtherPopups(bluetoothWidget)
+                        }
+                    }
+
                     Network {
                         id: networkWidget
                         onMenuOpenChanged: {
-                            if (menuOpen) {
-                                notifButton.panelOpen = false
-                                clockWidget.calendarOpen = false
-                            }
+                            if (menuOpen)
+                                barWindow.closeOtherPopups(networkWidget)
                         }
                     }
 
@@ -118,10 +155,16 @@ Scope {
                     NotificationButton {
                         id: notifButton
                         onPanelOpenChanged: {
-                            if (panelOpen) {
-                                networkWidget.menuOpen = false
-                                clockWidget.calendarOpen = false
-                            }
+                            if (panelOpen)
+                                barWindow.closeOtherPopups(notifButton)
+                        }
+                    }
+
+                    PowerMenu {
+                        id: powerWidget
+                        onMenuOpenChanged: {
+                            if (menuOpen)
+                                barWindow.closeOtherPopups(powerWidget)
                         }
                     }
                 }

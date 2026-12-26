@@ -1,0 +1,79 @@
+/* Catppuccin Mocha theme for Anyrun */
+
+@define-color accent #cba6f7;
+@define-color bg-color rgba(30, 30, 46, 0.94);
+@define-color surface-color #313244;
+@define-color border-color #45475a;
+@define-color fg-color #cdd6f4;
+@define-color desc-color #a6adc8;
+
+* {
+  font-family: "MesloLGS Nerd Font", sans-serif;
+}
+
+window {
+  background: transparent;
+}
+
+box.main {
+  padding: 10px;
+  margin: 10px;
+  border-radius: 12px;
+  border: 2px solid @accent;
+  background-color: @bg-color;
+  box-shadow: 0 8px 24px rgba(17, 17, 27, 0.7);
+}
+
+text {
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background-color: @surface-color;
+  color: @fg-color;
+  font-size: 15px;
+}
+
+.matches {
+  background-color: transparent;
+  border-radius: 8px;
+  margin-top: 6px;
+}
+
+box.plugin:first-child {
+  margin-top: 4px;
+}
+
+list.plugin {
+  background-color: transparent;
+}
+
+label.match {
+  color: @fg-color;
+  font-size: 13px;
+}
+
+label.match.description {
+  font-size: 11px;
+  color: @desc-color;
+}
+
+.match {
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: transparent;
+}
+
+.match:selected {
+  border-left: 3px solid @accent;
+  background-color: @surface-color;
+  animation: fade 0.1s linear;
+}
+
+@keyframes fade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}

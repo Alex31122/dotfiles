@@ -30,7 +30,9 @@ hl.monitor({
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function()
-	hl.exec_cmd("quickshell & waypaper --restore")
+	hl.exec_cmd("quickshell")
+	hl.exec_cmd("waypaper --restore")
+	hl.exec_cmd("hypridle")
 	-- hl.exec_cmd("nm-applet")
 end)
 
@@ -42,6 +44,8 @@ end)
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("QT_QPA_PLATFORM", "wayland;xcb")
+hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
 -----------------------
 ----- PERMISSIONS -----
@@ -67,8 +71,8 @@ hl.env("HYPRCURSOR_SIZE", "24")
 
 hl.config({
 	misc = {
-		force_default_wallpaper = -1, -- Set to 0 or 1 to disable the anime mascot wallpapers
-		disable_hyprland_logo = false, -- If true disables the random hyprland logo / anime girl background. :(
+		force_default_wallpaper = 0, -- Disable default mascot wallpapers
+		disable_hyprland_logo = true, -- Keep startup clean alongside waypaper
 	},
 })
 

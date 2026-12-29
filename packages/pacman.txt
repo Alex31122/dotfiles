@@ -1,0 +1,91 @@
+# ==============================================================================
+# Official & CachyOS repository packages (installed via pacman -S --needed)
+# ==============================================================================
+
+# --- Core Base, Shell & Dotfiles ---
+git
+stow
+yay
+zsh
+starship
+fastfetch
+cpufetch
+arch-install-scripts
+
+# --- Hyprland & Wayland Desktop Stack ---
+hyprland
+quickshell
+hyprlock
+hypridle
+hyprpolkitagent
+hyprlauncher
+hyprshot
+xdg-desktop-portal-hyprland
+qt5-wayland
+qt6-wayland
+awww
+waypaper
+grim
+slurp
+wf-recorder
+gpu-screen-recorder
+brightnessctl
+# waybar                    # Optional alternative bar (currently using quickshell)
+
+# --- Audio, PipeWire, Bluetooth, Network & Power ---
+pipewire-alsa
+pipewire-pulse
+wireplumber
+gst-plugin-pipewire
+pavucontrol
+cava
+networkmanager
+bluez
+bluez-utils
+blueman
+power-profiles-daemon
+
+# --- Theming, Fonts & Appearance ---
+nwg-look
+qt6ct
+gnome-themes-extra
+papirus-icon-theme
+bibata-cursor-theme
+ttf-meslo-nerd
+
+# --- Terminal, Editor, File Managers & CLI Tools ---
+kitty
+neovim
+yazi
+dolphin
+ripgrep
+btop
+duf
+lazygit
+lazydocker
+openssh
+wget
+unzip
+zip
+unrar
+
+# --- Desktop Applications ---
+firefox
+imv
+mpv
+obsidian
+okular
+zathura
+typst
+steam
+claude-code
+claude-desktop
+
+# --- Development & Containers ---
+podman
+podman-compose
+podman-docker
+python-pip
+pnpm
+github-cli
+opencv

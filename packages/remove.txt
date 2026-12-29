@@ -1,0 +1,44 @@
+# ==============================================================================
+# CachyOS pre-installed packages to remove on a fresh "No Desktop" installation
+# Lines starting with '#' and inline comments are ignored.
+# ==============================================================================
+
+# --- Unused shells, editors & duplicate monitors ---
+cachyos-fish-config         # Using Zsh instead of Fish
+glances                     # Duplicate monitor (using btop)
+micro                       # Extra terminal editor (using nvim/vim)
+cachyos-packageinstaller    # GUI package installer (using pacman/yay)
+reflector                   # Redundant on CachyOS (uses cachyos-rate-mirrors)
+netctl                      # Redundant legacy CLI network manager (using NetworkManager)
+fsarchiver                  # Partition backup tool normally used from Live USB
+
+# --- Unused cellular, legacy audio, Bluetooth & VPN daemons ---
+modemmanager                # 4G/5G cellular modem daemon
+usb_modeswitch              # USB cellular dongle mode switcher
+alsa-firmware               # Firmware for vintage 2000s PCI/PCMCIA sound cards
+bluez-hid2hci               # Workaround for ~2008 Dell/Logitech BT dongles
+xl2tpd                      # Legacy L2TP VPN daemon
+nfs-utils                   # Linux NFS network share client/server
+
+# --- Unused enterprise SCSI & filesystem utilities (root is ext4 + vfat) ---
+sg3_utils
+lsscsi
+nilfs-utils
+f2fs-tools
+xfsprogs
+
+# --- Unused 32-bit OpenCL runtime ---
+lib32-opencl-mesa
+
+# ==============================================================================
+# Optional removals / big space-savers (uncomment any you also want removed)
+# ==============================================================================
+# btrfs-progs               # Uncomment if you never mount Btrfs external drives
+# lvm2                      # Uncomment if you never use LVM volumes
+# networkmanager-openvpn    # Uncomment if you don't import .ovpn profiles in NM
+# opencl-mesa               # ~51 MiB: 64-bit OpenCL compute (keep for Blender/Darktable)
+# fprintd                   # Fingerprint reader daemon (uncomment if unused)
+# noto-fonts-cjk            # ~300 MiB: Chinese/Japanese/Korean fonts
+# linux-cachyos-headers     # ~294 MiB: Needed only for DKMS kernel modules
+# linux-cachyos-lts-headers # ~277 MiB: Needed only for DKMS on LTS kernel
+# linux-cachyos-lts         # ~162 MiB: Fallback LTS kernel (recommended to keep)

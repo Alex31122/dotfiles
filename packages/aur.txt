@@ -1,0 +1,19 @@
+# ==============================================================================
+# AUR packages (installed via yay -S --needed)
+# ==============================================================================
+
+# --- Launcher & Theming ---
+anyrun
+catppuccin-cursors-mocha
+catppuccin-gtk-theme-mocha
+gowall
+# aylurs-gtk-shell          # Optional alternative shell (currently using quickshell)
+
+# --- Applications & Tools ---
+myx
+sioyek-dev
+visual-studio-code-bin
+wps-office
+android-studio
+curseforge
+minecraft-launcher
